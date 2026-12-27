@@ -1,1 +1,976 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Budget &amp; Itinerary Calculator — Max | World Food &amp; Travel</title>
+<meta name="description" content="Free interactive travel budget calculator: 10 cities in Asia, USA, Canada and South America. Pick a city, trip length, travelers, style and currency to see your day-by-day estimate.">
+<meta property="og:title" content="Travel Budget &amp; Itinerary Calculator — Max | World Food &amp; Travel">
+<meta property="og:description" content="Estimate your trip for Seoul, Tokyo, Kyoto, Taipei, Bangkok, New York, Chicago, Vancouver, Lima or Rio — in USD, KRW, CAD, JPY or EUR.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-2: #F4F1EB;
+    --ink: #171717;
+    --muted: #5C5C5C;
+    --line: #E8E4DD;
+    --accent: #C2410C;
+    --accent-soft: #FFF1E8;
+    --on-accent: #FFFFFF;
+    --c-food: #C2410C;
+    --c-stay: #2563EB;
+    --c-transit: #0D9488;
+    --c-sights: #7C3AED;
+    --c-misc: #64748B;
+    --shadow: 0 1px 2px rgba(23, 23, 23, .04), 0 10px 28px rgba(23, 23, 23, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111214;
+      --surface: #1A1C20;
+      --surface-2: #14161A;
+      --ink: #F5F5F5;
+      --muted: #A9B0BC;
+      --line: #2A2E35;
+      --accent: #FB923C;
+      --accent-soft: rgba(251, 146, 60, .14);
+      --on-accent: #1A1C20;
+      --c-food: #FB923C;
+      --c-stay: #60A5FA;
+      --c-transit: #2DD4BF;
+      --c-sights: #A78BFA;
+      --c-misc: #94A3B8;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  main { max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+  a { color: inherit; }
+
+  /* ---------- Header ---------- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .back {
+    text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); padding: 8px 13px; border-radius: 999px;
+    transition: border-color .12s ease, transform .12s ease;
+  }
+  .back:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .badge {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  h1 { font-size: clamp(27px, 6.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; max-width: 660px; }
+  .sub strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .layout { display: grid; gap: 16px; }
+  .below { margin-top: 16px; }
+  @media (min-width: 960px) {
+    .layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; }
+    .card { padding: 24px; }
+  }
+  .card h2 { font-size: 18px; margin: 0; letter-spacing: -.015em; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    font-weight: 700; margin: 0;
+  }
+
+  /* ---------- Controls ---------- */
+  .field { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .field legend { padding: 0; margin-bottom: 10px; }
+  .field + .field { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .value { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+
+  .cities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 520px) { .cities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .region {
+    grid-column: 1 / -1; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--muted); font-weight: 800; margin: 6px 0 0;
+  }
+  .region:first-child { margin-top: 0; }
+  .chip { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .chip span {
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+    padding: 8px 8px; text-align: center; border: 1px solid var(--line); border-radius: 13px;
+    background: var(--surface-2); font-size: 13px; font-weight: 600; line-height: 1.2;
+    transition: border-color .12s ease, background .12s ease, color .12s ease;
+  }
+  .chip:hover span { border-color: var(--accent); }
+  .chip input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 6px;
+    border-radius: 999px; margin: 14px 0 6px; cursor: pointer; outline-offset: 6px;
+    background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 30%), var(--line) var(--pct, 30%), var(--line) 100%);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--surface); border: 3px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--surface);
+    border: 3px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); cursor: pointer;
+  }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: transparent; }
+  input[type="range"]:focus-visible { outline: 2px solid var(--accent); }
+  .range-scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+
+  .stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .stepper button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; font-family: inherit;
+    transition: border-color .12s ease, opacity .12s ease;
+  }
+  .stepper button:hover:not(:disabled) { border-color: var(--accent); }
+  .stepper button:disabled { opacity: .35; cursor: not-allowed; }
+  .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stepper output { min-width: 46px; text-align: center; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stepper-hint { font-size: 12px; color: var(--muted); text-align: right; }
+
+  .seg { display: grid; gap: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+  .seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .seg label { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .seg span {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 4px;
+    border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted); text-align: center;
+    transition: background .12s ease, color .12s ease;
+  }
+  .seg label:hover span { color: var(--ink); }
+  .seg input:checked + span { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgba(194, 65, 12, .22); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Results ---------- */
+  .results { position: relative; overflow: hidden; }
+  .results::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: linear-gradient(90deg, var(--c-food), var(--c-stay) 35%, var(--c-transit) 65%, var(--c-sights));
+  }
+  .res-city { font-size: 13px; font-weight: 600; color: var(--muted); margin: 6px 0 0; }
+  .tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .total {
+    font-size: clamp(40px, 10vw, 54px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05;
+    margin: 12px 0 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
+  .total-alt { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 18px; }
+  .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+  .stat-k { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .stat-v { display: block; font-size: 16px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+  .stackbar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--line); margin: 2px 0 14px; }
+  .stackbar .sb-fill { height: 100%; transition: width .25s ease; }
+  .cats { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 11px; }
+  .cat-line { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 42px; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .cat-name { font-weight: 600; }
+  .cat-amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cat-pct { text-align: right; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .track { height: 7px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 20px; }
+  .fill { height: 100%; border-radius: 999px; transition: width .25s ease; }
+
+  .solo-note {
+    font-size: 12.5px; color: var(--ink); background: var(--accent-soft); border-radius: 12px;
+    padding: 9px 12px; margin: 14px 0 0;
+  }
+  .assume { margin: 14px 0 16px; font-size: 12.5px; color: var(--muted); }
+  .assume summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 4px 0; }
+  .assume summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .assume ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+  .assume li strong { color: var(--ink); }
+
+  .copy {
+    width: 100%; padding: 15px 18px; border-radius: 16px; border: 0; background: var(--accent);
+    color: var(--on-accent); font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer;
+    letter-spacing: -.01em; transition: transform .12s ease, opacity .12s ease, background .2s ease;
+  }
+  .copy:hover { transform: translateY(-1px); opacity: .95; }
+  .copy:active { transform: translateY(0); }
+  .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .copy.done { background: var(--c-transit); }
+  .copy-status { display: block; text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+  .copy-fallback {
+    width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+    background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12.5px; resize: vertical;
+  }
+
+  /* ---------- Itinerary ---------- */
+  .itin { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  @media (min-width: 720px) { .itin { grid-template-columns: 1fr 1fr; } }
+  .itin li {
+    display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4;
+  }
+  .day {
+    flex: none; font-weight: 800; color: var(--accent); font-size: 11.5px; letter-spacing: .03em;
+    background: var(--accent-soft); border-radius: 8px; padding: 3px 7px; margin-top: 1px; white-space: nowrap;
+  }
+
+  /* ---------- Tools ---------- */
+  .disclosure {
+    font-size: 12.5px; color: var(--ink); background: var(--accent-soft); padding: 10px 13px;
+    border-radius: 12px; margin: 12px 0 8px; line-height: 1.45;
+  }
+  .tools { display: grid; gap: 10px; margin-top: 14px; }
+  @media (min-width: 640px) { .tools { grid-template-columns: 1fr 1fr; } }
+  .tool {
+    display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: var(--ink);
+    transition: border-color .12s ease, transform .12s ease;
+  }
+  .tool:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tool-icon {
+    flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 19px;
+  }
+  .tool-body { flex: 1; min-width: 0; }
+  .tool-body strong { display: block; font-size: 14.5px; }
+  .tool-desc { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .tool-go { flex: none; color: var(--accent); font-weight: 800; font-size: 16px; }
+
+  footer { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--ink); }
+
+  .noscript { font-size: 13px; color: var(--ink); background: var(--accent-soft); padding: 12px; border-radius: 12px; margin-bottom: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="../">← Max | World Food &amp; Travel</a>
+    <span class="badge">Free · No sign-up</span>
+  </div>
+
+  <h1>Travel Budget &amp; Itinerary Calculator</h1>
+  <p class="sub">Estimate a whole trip for 10 cities across Asia, the USA, Canada &amp; South America — in your currency, with a day-by-day outline. <strong>Estimates for planning</strong>, not live quotes.</p>
+
+  <noscript><p class="noscript">This calculator runs in your browser with JavaScript. Please turn JavaScript on to see your estimate.</p></noscript>
+
+  <div class="layout">
+    <!-- ================= CONTROLS ================= -->
+    <section class="card controls" aria-labelledby="controls-title">
+      <h2 id="controls-title" class="sr-only">Trip details</h2>
+
+      <fieldset class="field">
+        <legend class="eyebrow" id="cityLabel">1 · Destination</legend>
+        <div class="cities" id="cities">
+          <span class="region">Asia</span>
+          <label class="chip"><input type="radio" name="city" value="seoul" checked><span>🇰🇷 Seoul</span></label>
+          <label class="chip"><input type="radio" name="city" value="tokyo"><span>🇯🇵 Tokyo</span></label>
+          <label class="chip"><input type="radio" name="city" value="kyoto"><span>🇯🇵 Kyoto</span></label>
+          <label class="chip"><input type="radio" name="city" value="taipei"><span>🇹🇼 Taipei</span></label>
+          <label class="chip"><input type="radio" name="city" value="bangkok"><span>🇹🇭 Bangkok</span></label>
+          <span class="region">USA</span>
+          <label class="chip"><input type="radio" name="city" value="nyc"><span>🇺🇸 New York City</span></label>
+          <label class="chip"><input type="radio" name="city" value="chicago"><span>🇺🇸 Chicago</span></label>
+          <span class="region">Canada</span>
+          <label class="chip"><input type="radio" name="city" value="vancouver"><span>🇨🇦 Vancouver</span></label>
+          <span class="region">South America</span>
+          <label class="chip"><input type="radio" name="city" value="lima"><span>🇵🇪 Lima</span></label>
+          <label class="chip"><input type="radio" name="city" value="rio"><span>🇧🇷 Rio de Janeiro</span></label>
+        </div>
+        <p class="note" id="cityMeta"></p>
+      </fieldset>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="eyebrow" for="days" id="daysLabel">2 · Trip length</label>
+          <output class="value" id="daysOut" for="days">5 days</output>
+        </div>
+        <input type="range" id="days" min="1" max="14" step="1" value="5" aria-labelledby="daysLabel">
+        <div class="range-scale" aria-hidden="true"><span>1 day</span><span>7 days</span><span>14 days</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="eyebrow" id="travLabel">3 · Travelers</span>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper" role="group" aria-labelledby="travLabel">
+            <button type="button" id="travMinus" aria-label="Fewer travelers">−</button>
+            <output id="travOut" aria-live="off">2</output>
+            <button type="button" id="travPlus" aria-label="More travelers">+</button>
+          </div>
+          <span class="stepper-hint" id="travHint">1–6 people</span>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend class="eyebrow">4 · Travel style</legend>
+        <div class="seg seg3">
+          <label><input type="radio" name="style" value="budget"><span>Budget</span></label>
+          <label><input type="radio" name="style" value="mid" checked><span>Mid-Range</span></label>
+          <label><input type="radio" name="style" value="comfort"><span>Comfort</span></label>
+        </div>
+        <p class="note" id="styleHint"></p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="eyebrow">5 · Currency</legend>
+        <div class="seg seg5">
+          <label><input type="radio" name="cur" value="USD" checked><span>USD</span></label>
+          <label><input type="radio" name="cur" value="KRW"><span>KRW</span></label>
+          <label><input type="radio" name="cur" value="CAD"><span>CAD</span></label>
+          <label><input type="radio" name="cur" value="JPY"><span>JPY</span></label>
+          <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
+        </div>
+        <p class="note" id="rateNote">Approximate static rates for planning: 1 USD ≈ ₩1,450 · CA$1.38 · ¥155 · €0.92. Check live rates before you book.</p>
+      </fieldset>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="card results" aria-labelledby="res-title">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow" id="res-title">Estimated trip budget</span>
+          <p class="res-city" id="resMeta">Seoul, South Korea · 5 days · 2 travelers · Mid-Range</p>
+        </div>
+        <span class="tag">Estimates for planning</span>
+      </div>
+
+      <div class="total" id="total">$0</div>
+      <p class="total-alt" id="totalAlt"></p>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-k">Per person / day</span><span class="stat-v" id="ppd">—</span></div>
+        <div class="stat"><span class="stat-k">Per day · group</span><span class="stat-v" id="perDay">—</span></div>
+        <div class="stat"><span class="stat-k">Per person · trip</span><span class="stat-v" id="ppTrip">—</span></div>
+      </div>
+
+      <div class="stackbar" id="stackbar" role="img" aria-label="Spending split by category"></div>
+      <ul class="cats" id="cats" aria-label="Cost breakdown by category"></ul>
+
+      <p class="solo-note" id="soloNote" hidden></p>
+
+      <details class="assume">
+        <summary>What's included in each estimate?</summary>
+        <ul>
+          <li><strong>Food</strong> — street food, markets &amp; local restaurants (3 meals a day).</li>
+          <li><strong>Lodging</strong> — per-person share of a double room; solo travelers get a +30% room adjustment.</li>
+          <li><strong>Transit</strong> — metro, bus &amp; train rides inside the city; airport transfers are extra.</li>
+          <li><strong>Sights</strong> — about 1–2 paid attractions or tours per day.</li>
+          <li><strong>Coffee &amp; Extras</strong> — cafés, snacks, water, SIM or eSIM data and small tips.</li>
+          <li>Flights, travel insurance and big shopping are not included.</li>
+        </ul>
+      </details>
+
+      <button type="button" class="copy" id="copyBtn">📋 Copy Trip Budget</button>
+      <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+      <textarea class="copy-fallback" id="copyFallback" readonly rows="8" hidden aria-label="Trip budget text to copy manually"></textarea>
+    </section>
+  </div>
+
+  <!-- ================= ITINERARY ================= -->
+  <section class="card below" aria-labelledby="itin-title">
+    <div class="card-head">
+      <h2 id="itin-title">Suggested itinerary outline</h2>
+      <span class="tag" id="itinDays">5 days</span>
+    </div>
+    <p class="note" id="itinNote">A simple day-by-day starting point. Drag the trip length above and this outline updates with it.</p>
+    <ol class="itin" id="itin"></ol>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="card below" aria-labelledby="tools-title">
+    <div class="card-head"><h2 id="tools-title">Recommended booking tools</h2></div>
+    <p class="disclosure"><strong>Disclosure: Contains affiliate links.</strong> If you book through one, I may earn a small commission at no extra cost to you — it helps keep this calculator free.</p>
+    <p class="note" id="toolsNote"></p>
+    <div class="tools" id="tools"></div>
+    <p class="note">Coverage-checked: Go City passes appear only for New York City, Chicago and Bangkok. Klook is Asia-focused, so its card shows a global note for cities outside Asia. AirHelp only handles flights covered by EU/UK rules.</p>
+  </section>
+
+  <footer>
+    <p>Estimates for planning only — real prices change with season, dates and how you book. Currency conversions use fixed approximate rates.</p>
+    <p><a href="../">← Max | World Food &amp; Travel</a> · <a href="mailto:futurelife6625@gmail.com">futurelife6625@gmail.com</a></p>
+    <p>© 2026 Max | World Food &amp; Travel</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Static reference data (late-2026 planning estimates, USD per person per day) ---------- */
+  var CATS = [
+    { key: 'food',    label: 'Food',            color: 'var(--c-food)' },
+    { key: 'stay',    label: 'Lodging',         color: 'var(--c-stay)' },
+    { key: 'transit', label: 'Transit',         color: 'var(--c-transit)' },
+    { key: 'sights',  label: 'Sights',          color: 'var(--c-sights)' },
+    { key: 'misc',    label: 'Coffee & Extras', color: 'var(--c-misc)' }
+  ];
+
+  var STYLES = {
+    budget: {
+      label: 'Budget',
+      hint: 'Hostels or budget private rooms, street food & local eateries, public transit, a few paid sights.',
+      mult: { stay: 0.55, food: 0.62, transit: 0.82, sights: 0.72, misc: 0.65 }
+    },
+    mid: {
+      label: 'Mid-Range',
+      hint: '3–4★ hotel (double room), sit-down local restaurants, metro plus some taxis, the main paid sights.',
+      mult: { stay: 1, food: 1, transit: 1, sights: 1, misc: 1 }
+    },
+    comfort: {
+      label: 'Comfort',
+      hint: '4–5★ hotel, best restaurants & tastings, private transfers and taxis, premium tours & skip-the-line.',
+      mult: { stay: 2.05, food: 1.75, transit: 1.45, sights: 1.45, misc: 1.6 }
+    }
+  };
+
+  /* Approximate static rates for planning: units of currency per 1 USD */
+  var RATES = { USD: 1, KRW: 1450, CAD: 1.38, JPY: 155, EUR: 0.92 };
+  var SOLO_STAY_FACTOR = 1.3;
+
+  var CITIES = [
+    {
+      id: 'seoul', name: 'Seoul', country: 'South Korea', flag: '🇰🇷', region: 'Asia',
+      local: 'KRW (₩)', airport: 'ICN (Incheon Intl)',
+      transfer: 'Incheon Airport (ICN) → Seoul hotel',
+      stay: 82, food: 36, transit: 7, sights: 16, misc: 12, goCity: null,
+      themes: [
+        'Palaces & hanok lanes — Gyeongbokgung, Bukchon, Insadong',
+        'Markets & street food — Gwangjang, Myeongdong, Namsan Tower',
+        'Youth & river — Hongdae, Yeonnam-dong, Han River picnic',
+        'Day trip — Nami Island or Suwon Hwaseong',
+        'Gangnam & COEX — cafés, shopping, Bongeunsa temple'
+      ]
+    },
+    {
+      id: 'tokyo', name: 'Tokyo', country: 'Japan', flag: '🇯🇵', region: 'Asia',
+      local: 'JPY (¥)', airport: 'HND / NRT (Haneda / Narita)',
+      transfer: 'Haneda (HND) or Narita (NRT) → Tokyo hotel',
+      stay: 98, food: 44, transit: 9, sights: 18, misc: 14, goCity: null,
+      themes: [
+        'Old Tokyo — Asakusa Senso-ji & Ueno',
+        'Street food & crossings — Shibuya, Harajuku, Shinjuku',
+        'Fish market & towers — Tsukiji, Ginza, Tokyo Tower',
+        'Day trip — Kamakura or Nikko',
+        'Neighborhoods & cafés — Shimokitazawa, Kichijoji, Akihabara'
+      ]
+    },
+    {
+      id: 'kyoto', name: 'Kyoto', country: 'Japan', flag: '🇯🇵', region: 'Asia',
+      local: 'JPY (¥)', airport: 'KIX (Kansai — ~95 min by Haruka train)',
+      transfer: 'Kansai Airport (KIX) → Kyoto hotel (~95 min)',
+      stay: 92, food: 42, transit: 7, sights: 19, misc: 13, goCity: null,
+      themes: [
+        'East Kyoto — Kiyomizu-dera, Sannenzaka, Gion',
+        'Arashiyama — bamboo grove & Sagano',
+        'Fushimi Inari & Nishiki Market',
+        'Temples & tea — Ginkaku-ji, Philosopher’s Path, Uji matcha',
+        'Day trip — Nara deer park or Osaka street food'
+      ]
+    },
+    {
+      id: 'taipei', name: 'Taipei', country: 'Taiwan', flag: '🇹🇼', region: 'Asia',
+      local: 'TWD (NT$)', airport: 'TPE (Taoyuan Intl)',
+      transfer: 'Taoyuan Airport (TPE) → Taipei hotel',
+      stay: 62, food: 27, transit: 4, sights: 11, misc: 9, goCity: null,
+      themes: [
+        'Taipei 101 & Xinyi — observation deck, cafes',
+        'Old town — Longshan Temple, Dihua Street, Dadaocheng',
+        'Night markets — Shilin, Raohe, Yongkang Street',
+        'Hot springs & hills — Beitou, Yangmingshan',
+        'Day trip — Jiufen & Pingxi lanterns'
+      ]
+    },
+    {
+      id: 'bangkok', name: 'Bangkok', country: 'Thailand', flag: '🇹🇭', region: 'Asia',
+      local: 'THB (฿)', airport: 'BKK (Suvarnabhumi)',
+      transfer: 'Suvarnabhumi Airport (BKK) → Bangkok hotel',
+      stay: 55, food: 24, transit: 4, sights: 13, misc: 9,
+      goCity: 'One pass for 25+ Bangkok attractions — Grand Palace, Safari World, cooking classes & more.',
+      themes: [
+        'Old Bangkok — Grand Palace, Wat Pho, Wat Arun',
+        'Chinatown & river — Yaowarat street food, Chao Phraya boat',
+        'Markets — Chatuchak weekend market, Jim Thompson House',
+        'Modern Bangkok — Siam malls, rooftop bars, Lumphini',
+        'Day trip — Ayutthaya ruins or a floating market'
+      ]
+    },
+    {
+      id: 'nyc', name: 'New York City', country: 'USA', flag: '🇺🇸', region: 'USA',
+      local: 'USD ($)', airport: 'JFK / EWR',
+      transfer: 'JFK or Newark (EWR) → Manhattan hotel',
+      stay: 220, food: 68, transit: 12, sights: 32, misc: 24,
+      goCity: 'One pass for 100+ New York attractions — Empire State Building, Top of the Rock, 9/11 Memorial & more.',
+      themes: [
+        'Midtown icons — Times Square, Top of the Rock, 5th Ave',
+        'Downtown — 9/11 Memorial, Wall Street, Brooklyn Bridge',
+        'Museums — The Met, MoMA, Central Park',
+        'Neighborhoods — SoHo, Chelsea Market, High Line',
+        'Brooklyn & Queens — DUMBO, Williamsburg, Flushing food'
+      ]
+    },
+    {
+      id: 'chicago', name: 'Chicago', country: 'USA', flag: '🇺🇸', region: 'USA',
+      local: 'USD ($)', airport: 'ORD / MDW',
+      transfer: 'O’Hare (ORD) or Midway (MDW) → downtown hotel',
+      stay: 155, food: 52, transit: 10, sights: 24, misc: 18,
+      goCity: 'One pass for 25+ Chicago sights — 360 Chicago, Shedd Aquarium, architecture cruises & more.',
+      themes: [
+        'The Loop — architecture river cruise, Millennium Park, Art Institute',
+        'Views & lakefront — 360 Chicago / Skydeck, Navy Pier',
+        'Neighborhoods — Lincoln Park, Wicker Park, Old Town',
+        'Museums — Field Museum, Shedd Aquarium, Adler Planetarium',
+        'Food & blues — deep-dish pizza, West Loop, live blues'
+      ]
+    },
+    {
+      id: 'vancouver', name: 'Vancouver', country: 'Canada', flag: '🇨🇦', region: 'Canada',
+      local: 'CAD (C$)', airport: 'YVR (Vancouver Intl)',
+      transfer: 'Vancouver Airport (YVR) → downtown hotel',
+      stay: 165, food: 50, transit: 9, sights: 21, misc: 17, goCity: null,
+      themes: [
+        'Downtown — Stanley Park, Coal Harbour, Gastown',
+        'Markets & islands — Granville Island, False Creek ferry',
+        'Mountains — Grouse Mountain, Capilano Suspension Bridge',
+        'Beaches & neighborhoods — Kitsilano, Granville St, Chinatown',
+        'Day trip — Whistler or Victoria (ferry)'
+      ]
+    },
+    {
+      id: 'lima', name: 'Lima', country: 'Peru', flag: '🇵🇪', region: 'South America',
+      local: 'PEN (S/)', airport: 'LIM (Jorge Chávez)',
+      transfer: 'Jorge Chávez Airport (LIM) → Miraflores hotel',
+      stay: 68, food: 29, transit: 5, sights: 14, misc: 10, goCity: null,
+      themes: [
+        'Miraflores — malecón cliffs, Parque del Amor, Larcomar',
+        'Historic center — Plaza Mayor, San Francisco catacombs',
+        'Food day — ceviche, Surquillo market, Barranco',
+        'Museums & ruins — Larco Museum, Huaca Pucllana',
+        'Day trip — Pachacámac ruins or Callao sea lions'
+      ]
+    },
+    {
+      id: 'rio', name: 'Rio de Janeiro', country: 'Brazil', flag: '🇧🇷', region: 'South America',
+      local: 'BRL (R$)', airport: 'GIG / SDU',
+      transfer: 'Galeão (GIG) → Copacabana / Zona Sul hotel',
+      stay: 85, food: 32, transit: 5, sights: 17, misc: 11, goCity: null,
+      themes: [
+        'Icons — Christ the Redeemer & Sugarloaf cable car',
+        'Beaches — Copacabana, Ipanema, Arpoador sunset',
+        'Old Rio — Centro, Selarón Steps, Lapa arches',
+        'Santa Teresa & Tijuca Forest',
+        'Day trip — Petrópolis or Arraial do Cabo'
+      ]
+    }
+  ];
+
+  var BY_ID = {};
+  CITIES.forEach(function (c) { BY_ID[c.id] = c; });
+
+  var EXTRA_DAYS = [
+    'Open day — revisit favorites, café hop & shop for gifts',
+    'Day trip or a local cooking class / tour',
+    'Slow day — spa, laundry, markets & an easy evening'
+  ];
+
+  /* Affiliate tools — coverage-accurate definitions */
+  var TOOL_DEFS = {
+    yesim: {
+      name: 'Yesim eSIM', icon: '📶', url: 'https://yesim.tpk.ro/z0Onefap',
+      desc: function (c) { return 'Instant data eSIM for ' + c.country + ' — land with data ready, no roaming surprises.'; }
+    },
+    klook: {
+      name: 'Klook', icon: '🎟️', url: 'https://klook.tpk.ro/jfpzZzEd',
+      desc: function (c) {
+        return c.region === 'Asia'
+          ? 'Day tours, rail passes & attraction tickets in ' + c.name + ' and across Asia.'
+          : 'Global tours & activities — Klook is Asia-focused, so check what is offered in ' + c.name + ' before booking.';
+      }
+    },
+    tiqets: {
+      name: 'Tiqets', icon: '🏛️', url: 'https://tiqets.tpk.ro/1GX892oj',
+      desc: function (c) { return 'Skip-the-line tickets for ' + c.name + ' museums & top attractions.'; }
+    },
+    radical: {
+      name: 'Radical Storage', icon: '🧳', url: 'https://radicalstorage.tpk.ro/3sAkVHWM',
+      desc: function (c) { return 'Luggage storage near ' + c.name + ' stations & sights — pay by the day.'; }
+    },
+    welcome: {
+      name: 'Welcome Pickups', icon: '🚕', url: 'https://tpk.ro/OmF52p5v',
+      desc: function (c) { return 'Fixed-fare private transfer: ' + c.transfer + '.'; }
+    },
+    gocity: {
+      name: 'Go City', icon: '🎫', url: 'https://gocity.tpk.ro/xVNWICbV',
+      desc: function (c) { return c.goCity; }
+    },
+    airhelp: {
+      name: 'AirHelp', icon: '✈️', url: 'https://airhelp.tpk.ro/wsAEqjEE',
+      desc: function () { return 'Flight delayed or cancelled? Check compensation — EU/UK rules (EC 261/2004) cover flights departing the EU/UK, or arriving there on an EU/UK airline (not flights inside Asia or the Americas).'; }
+    }
+  };
+
+  function toolsFor(city) {
+    var ids = ['yesim', 'klook', 'tiqets', 'radical', 'welcome'];
+    if (city.goCity) ids.push('gocity');   /* Go City: ONLY New York City, Chicago, Bangkok */
+    ids.push('airhelp');
+    return ids.map(function (id) {
+      var t = TOOL_DEFS[id];
+      return { id: id, name: t.name, icon: t.icon, url: t.url, desc: t.desc(city) };
+    });
+  }
+
+  /* ---------- Helpers ---------- */
+  function num(v) {
+    var n = Math.round(Math.abs(v));
+    var s = String(n), out = '', i;
+    for (i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ',';
+      out += s.charAt(i);
+    }
+    return (v < 0 ? '-' : '') + out;
+  }
+
+  function fmt(value, currency) {
+    switch (currency) {
+      case 'USD': return '$' + num(value);
+      case 'CAD': return 'CA$' + num(value);
+      case 'KRW': return '₩' + num(value);
+      case 'JPY': return '¥' + num(value);
+      case 'EUR': return '€' + num(value);
+      default:    return num(value) + ' ' + currency;
+    }
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function clampInt(v, lo, hi, fallback) {
+    v = parseInt(v, 10);
+    if (isNaN(v)) return fallback;
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  /* ---------- Core calculation (pure — testable) ---------- */
+  function compute(state) {
+    var city = BY_ID[state.city];
+    var st = STYLES[state.style];
+    var rate = RATES[state.currency];
+    var days = state.days, travelers = state.travelers;
+    var soloFactor = travelers === 1 ? SOLO_STAY_FACTOR : 1;
+    var catTotals = {}, pct = {}, total = 0;
+    CATS.forEach(function (cat) {
+      var perDay = city[cat.key] * st.mult[cat.key];
+      if (cat.key === 'stay') perDay *= soloFactor;
+      var amt = Math.round(perDay * days * travelers * rate);
+      catTotals[cat.key] = amt;
+      total += amt;
+    });
+    CATS.forEach(function (cat) {
+      pct[cat.key] = total > 0 ? Math.round(catTotals[cat.key] / total * 100) : 0;
+    });
+    var alt;
+    if (state.currency === 'USD') {
+      alt = fmt(total * RATES.KRW, 'KRW') + ' KRW';
+    } else {
+      alt = fmt(total / rate, 'USD') + ' USD';
+    }
+    return {
+      city: city,
+      styleLabel: st.label,
+      days: days,
+      travelers: travelers,
+      currency: state.currency,
+      catTotals: catTotals,
+      pct: pct,
+      total: total,
+      ppd: Math.round(total / days / travelers),
+      perDayGroup: Math.round(total / days),
+      ppTrip: Math.round(total / travelers),
+      altText: alt
+    };
+  }
+
+  function buildCopyText(state, r) {
+    var lines = [];
+    lines.push('🧮 Travel Budget — ' + r.city.name + ', ' + r.city.country);
+    lines.push(state.days + (state.days === 1 ? ' day' : ' days') + ' · ' + state.travelers +
+      (state.travelers === 1 ? ' traveler' : ' travelers') + ' · ' + r.styleLabel);
+    lines.push('');
+    lines.push('Total estimate: ' + fmt(r.total, state.currency) + ' ' + state.currency + ' (≈ ' + r.altText + ')');
+    lines.push('Per person / day: ' + fmt(r.ppd, state.currency));
+    lines.push('');
+    CATS.forEach(function (cat) {
+      lines.push('• ' + cat.label + ': ' + fmt(r.catTotals[cat.key], state.currency) + ' (' + r.pct[cat.key] + '%)');
+    });
+    lines.push('');
+    lines.push('Estimates for planning only — not a quote.');
+    lines.push('Made with Max’s free Travel Budget Calculator: https://foodandtravelgo.github.io/budget/');
+    return lines.join('\n');
+  }
+
+  function itineraryFor(city, days) {
+    var out = [], i;
+    for (i = 0; i < days; i++) {
+      if (i < city.themes.length) out.push(city.themes[i]);
+      else out.push(EXTRA_DAYS[(i - city.themes.length) % EXTRA_DAYS.length]);
+    }
+    return out;
+  }
+
+  /* Expose pure functions for local testing */
+  if (typeof globalThis !== 'undefined') {
+    globalThis.__budget = {
+      CATS: CATS, STYLES: STYLES, RATES: RATES, CITIES: CITIES,
+      toolsFor: toolsFor, compute: compute, buildCopyText: buildCopyText, itineraryFor: itineraryFor,
+      fmt: fmt, num: num
+    };
+  }
+
+  /* ---------- DOM wiring ---------- */
+  if (typeof document === 'undefined') return;
+
+  function $(id) { return document.getElementById(id); }
+
+  var state = { city: 'seoul', days: 5, travelers: 2, style: 'mid', currency: 'USD' };
+
+  /* Optional URL params (?city=seoul&days=5&travelers=2&style=mid&cur=USD) */
+  try {
+    var qs = (typeof location !== 'undefined' && location.search) ? String(location.search).replace(/^\?/, '') : '';
+    if (qs) {
+      qs.split('&').forEach(function (pair) {
+        var kv = pair.split('=');
+        var key = decodeURIComponent(kv[0] || '');
+        var val = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+        if (key === 'city' && BY_ID[val]) state.city = val;
+        else if (key === 'days') state.days = clampInt(val, 1, 14, state.days);
+        else if (key === 'travelers') state.travelers = clampInt(val, 1, 6, state.travelers);
+        else if (key === 'style' && STYLES[val]) state.style = val;
+        else if (key === 'cur' && RATES[val]) state.currency = val;
+      });
+    }
+  } catch (e) { /* ignore bad query strings */ }
+
+  function syncControls() {
+    var i, list;
+    list = document.querySelectorAll('input[name="city"]');
+    for (i = 0; i < list.length; i++) list[i].checked = list[i].value === state.city;
+    list = document.querySelectorAll('input[name="style"]');
+    for (i = 0; i < list.length; i++) list[i].checked = list[i].value === state.style;
+    list = document.querySelectorAll('input[name="cur"]');
+    for (i = 0; i < list.length; i++) list[i].checked = list[i].value === state.currency;
+    $('days').value = state.days;
+  }
+
+  function syncURL() {
+    try {
+      if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+      var q = '?city=' + encodeURIComponent(state.city) +
+        '&days=' + state.days + '&travelers=' + state.travelers +
+        '&style=' + encodeURIComponent(state.style) + '&cur=' + encodeURIComponent(state.currency);
+      window.history.replaceState(null, '', q);
+    } catch (e) { /* ignore (e.g. file:// blocks history updates) */ }
+  }
+
+  var copyPayload = '';
+
+  function update() {
+    var city = BY_ID[state.city];
+    var r = compute(state);
+    var cur = state.currency;
+
+    /* controls */
+    $('cityMeta').textContent = city.flag + ' ' + city.country + ' · Local currency: ' + city.local + ' · Gateway: ' + city.airport;
+    $('daysOut').textContent = state.days + (state.days === 1 ? ' day' : ' days');
+    $('days').style.setProperty('--pct', ((state.days - 1) / 13 * 100) + '%');
+    $('travOut').textContent = String(state.travelers);
+    $('travMinus').disabled = state.travelers <= 1;
+    $('travPlus').disabled = state.travelers >= 6;
+    $('travHint').textContent = state.travelers === 1 ? 'Solo — room +30%' : '1–6 people';
+    $('styleHint').textContent = STYLES[state.style].label + ': ' + STYLES[state.style].hint;
+
+    /* summary */
+    $('resMeta').textContent = city.name + ', ' + city.country + ' · ' + state.days + (state.days === 1 ? ' day' : ' days') +
+      ' · ' + state.travelers + (state.travelers === 1 ? ' traveler' : ' travelers') + ' · ' + r.styleLabel;
+    $('total').textContent = fmt(r.total, cur);
+    $('totalAlt').textContent = '≈ ' + r.altText + ' · approx. at fixed planning rate';
+    $('ppd').textContent = fmt(r.ppd, cur);
+    $('perDay').textContent = fmt(r.perDayGroup, cur);
+    $('ppTrip').textContent = fmt(r.ppTrip, cur);
+
+    /* stacked bar + category rows */
+    var sb = '', catHTML = '', aria = [];
+    CATS.forEach(function (cat) {
+      var w = r.pct[cat.key];
+      sb += '<span class="sb-fill" style="width:' + w + '%;background:' + cat.color + '"></span>';
+      aria.push(cat.label + ' ' + fmt(r.catTotals[cat.key], cur) + ' (' + w + '%)');
+      catHTML += '<li class="cat">' +
+        '<div class="cat-line">' +
+          '<span class="dot" style="background:' + cat.color + '"></span>' +
+          '<span class="cat-name">' + cat.label + '</span>' +
+          '<span class="cat-amt">' + fmt(r.catTotals[cat.key], cur) + '</span>' +
+          '<span class="cat-pct">' + w + '%</span>' +
+        '</div>' +
+        '<div class="track"><div class="fill" style="width:' + w + '%;background:' + cat.color + '"></div></div>' +
+      '</li>';
+    });
+    $('stackbar').innerHTML = sb;
+    $('stackbar').setAttribute('aria-label', 'Spending split: ' + aria.join(', '));
+    $('cats').innerHTML = catHTML;
+
+    /* solo note */
+    var solo = $('soloNote');
+    if (state.travelers === 1) {
+      solo.hidden = false;
+      solo.textContent = '👤 Solo traveler: we added 30% to lodging — hotel rooms are usually priced per room, not per person.';
+    } else {
+      solo.hidden = true;
+      solo.textContent = '';
+    }
+
+    /* itinerary */
+    $('itinDays').textContent = state.days + (state.days === 1 ? ' day' : ' days');
+    $('itinNote').textContent = 'A simple day-by-day starting point for ' + city.name + '. Drag the trip length above and this outline updates with it.';
+    var daysList = itineraryFor(city, state.days), itinHTML = '';
+    for (var i = 0; i < daysList.length; i++) {
+      itinHTML += '<li><span class="day">Day ' + (i + 1) + '</span><span>' + escapeHTML(daysList[i]) + '</span></li>';
+    }
+    $('itin').innerHTML = itinHTML;
+
+    /* booking tools — only coverage-accurate links for this city */
+    var tools = toolsFor(city), tHTML = '';
+    tools.forEach(function (t) {
+      tHTML += '<a class="tool" href="' + t.url + '" target="_blank" rel="sponsored nofollow noopener">' +
+        '<span class="tool-icon" aria-hidden="true">' + t.icon + '</span>' +
+        '<span class="tool-body"><strong>' + escapeHTML(t.name) + '</strong>' +
+        '<span class="tool-desc">' + escapeHTML(t.desc) + '</span></span>' +
+        '<span class="tool-go" aria-hidden="true">↗</span>' +
+      '</a>';
+    });
+    $('tools').innerHTML = tHTML;
+    $('toolsNote').textContent = 'Matched to ' + city.name + ' — ' + tools.length + ' coverage-checked tools shown.';
+
+    copyPayload = buildCopyText(state, r);
+    syncURL();
+  }
+
+  function setCity(v) { if (BY_ID[v]) state.city = v; update(); }
+  function setStyle(v) { if (STYLES[v]) state.style = v; update(); }
+  function setCurrency(v) { if (RATES[v]) state.currency = v; update(); }
+
+  /* Events */
+  var cityInputs = document.querySelectorAll('input[name="city"]');
+  for (var i = 0; i < cityInputs.length; i++) {
+    cityInputs[i].addEventListener('change', function () { setCity(this.value); });
+  }
+  var styleInputs = document.querySelectorAll('input[name="style"]');
+  for (var j = 0; j < styleInputs.length; j++) {
+    styleInputs[j].addEventListener('change', function () { setStyle(this.value); });
+  }
+  var curInputs = document.querySelectorAll('input[name="cur"]');
+  for (var k = 0; k < curInputs.length; k++) {
+    curInputs[k].addEventListener('change', function () { setCurrency(this.value); });
+  }
+  $('days').addEventListener('input', function () {
+    state.days = clampInt(this.value, 1, 14, 5);
+    update();
+  });
+  $('travMinus').addEventListener('click', function () {
+    if (state.travelers > 1) { state.travelers--; $('travOut').textContent = String(state.travelers); update(); }
+  });
+  $('travPlus').addEventListener('click', function () {
+    if (state.travelers < 6) { state.travelers++; $('travOut').textContent = String(state.travelers); update(); }
+  });
+
+  /* Copy Trip Budget */
+  var copyTimer = null;
+  function flashCopy(label, status) {
+    var btn = $('copyBtn');
+    if (copyTimer) clearTimeout(copyTimer);
+    btn.textContent = label;
+    btn.classList.add('done');
+    $('copyStatus').textContent = status;
+    copyTimer = setTimeout(function () {
+      btn.textContent = '📋 Copy Trip Budget';
+      btn.classList.remove('done');
+      $('copyStatus').textContent = '';
+    }, 2400);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  $('copyBtn').addEventListener('click', function () {
+    var text = copyPayload;
+    if (!text) return;
+    var fallback = function () {
+      var ok = legacyCopy(text);
+      if (ok) {
+        flashCopy('✓ Copied — ready to paste', 'Copied to clipboard.');
+      } else {
+        var box = $('copyFallback');
+        box.hidden = false;
+        box.value = text;
+        box.focus();
+        box.select();
+        $('copyStatus').textContent = 'Automatic copy was blocked — the text below is selected: press Ctrl/⌘+C or long-press to copy.';
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        flashCopy('✓ Copied — ready to paste', 'Copied to clipboard.');
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* Init */
+  syncControls();
+  update();
+})();
+</script>
+</body>
+</html>
