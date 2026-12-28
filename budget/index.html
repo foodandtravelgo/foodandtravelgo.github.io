@@ -414,7 +414,7 @@
     <p class="disclosure"><strong>Disclosure: Contains affiliate links.</strong> If you book through one, I may earn a small commission at no extra cost to you — it helps keep this calculator free.</p>
     <p class="note" id="toolsNote"></p>
     <div class="tools" id="tools"></div>
-    <p class="note">Coverage-checked: Go City passes appear only for New York City, Chicago and Bangkok. Klook is Asia-focused, so its card shows a global note for cities outside Asia. AirHelp only handles flights covered by EU/UK rules.</p>
+    <p class="note">Coverage-checked: Go City passes appear only for New York City and Chicago (Go City discontinued Bangkok passes in August 2024). Klook is Asia-focused, so its card shows a global note for cities outside Asia. AirHelp only handles flights covered by EU/UK rules.</p>
   </section>
 
   <footer>
@@ -516,8 +516,7 @@
       id: 'bangkok', name: 'Bangkok', country: 'Thailand', flag: '🇹🇭', region: 'Asia',
       local: 'THB (฿)', airport: 'BKK (Suvarnabhumi)',
       transfer: 'Suvarnabhumi Airport (BKK) → Bangkok hotel',
-      stay: 55, food: 24, transit: 4, sights: 13, misc: 9,
-      goCity: 'One pass for 25+ Bangkok attractions — Grand Palace, Safari World, cooking classes & more.',
+      stay: 55, food: 24, transit: 4, sights: 13, misc: 9, goCity: null,
       themes: [
         'Old Bangkok — Grand Palace, Wat Pho, Wat Arun',
         'Chinatown & river — Yaowarat street food, Chao Phraya boat',
@@ -642,7 +641,7 @@
 
   function toolsFor(city) {
     var ids = ['yesim', 'klook', 'tiqets', 'radical', 'welcome'];
-    if (city.goCity) ids.push('gocity');   /* Go City: ONLY New York City, Chicago, Bangkok */
+    if (city.goCity) ids.push('gocity');   /* Go City: ONLY New York City and Chicago */
     ids.push('airhelp');
     return ids.map(function (id) {
       var t = TOOL_DEFS[id];
