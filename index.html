@@ -248,6 +248,154 @@
     margin-left: 4px;
   }
 
+  /* ---------- 1-Tap Quick Trip Budget Presets ---------- */
+  .preset-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .preset-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 4px 9px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.2;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease, color .12s ease;
+  }
+  .preset-tab:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .preset-tab .pt-city { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .preset-tab .pt-days { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  .preset-tab[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .preset-tab[aria-selected="true"] .pt-days { color: var(--on-accent); opacity: .9; }
+  .preset-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .preset-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 18px;
+    padding: 16px 16px 15px;
+    box-shadow: var(--shadow);
+  }
+  .preset-panel + .preset-panel { margin-top: 12px; }
+  .preset-panel[hidden] { display: none; }
+  .preset-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .preset-city { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .preset-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .preset-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .preset-total-label {
+    display: block;
+    width: 100%;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .preset-total-num { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-ink); line-height: 1.15; }
+  .preset-total-day { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .preset-break { list-style: none; margin: 0 0 10px; padding: 0; }
+  .preset-break li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .preset-break li:last-child { border-bottom: 0; }
+  .preset-break .pb-name { font-weight: 600; min-width: 0; }
+  .preset-break .pb-val { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .preset-note { margin: 0 0 12px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .preset-note a { color: var(--accent-ink); font-weight: 700; }
+  .preset-cta-label {
+    margin: 0 0 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .preset-ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  a.preset-cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    text-decoration: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 10px 12px;
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  a.preset-cta:hover, a.preset-cta:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+  }
+  a.preset-cta .pc-name { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  a.preset-cta .pc-sub { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  a.preset-cta .pc-arrow { font-size: 15px; font-weight: 800; color: var(--accent); flex: 0 0 auto; }
+  a.preset-cta.primary {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    padding: 12px 14px;
+  }
+  a.preset-cta.primary .pc-name { font-size: 15.5px; }
+  a.preset-cta.primary .pc-sub { color: var(--on-accent); opacity: .9; }
+  a.preset-cta.primary .pc-arrow { color: var(--on-accent); font-size: 18px; }
+  a.preset-cta.guide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border-style: dashed;
+  }
+
   /* ---------- Secondary strip ---------- */
   .tools {
     display: grid;
@@ -433,6 +581,144 @@
     </ol>
   </section>
 
+  <section aria-labelledby="presets-title" id="presets">
+    <h2 id="presets-title">1-Tap Quick Trip Budget Presets <span class="ko" lang="ko">· 원터치 여행 예산</span></h2>
+    <p class="section-sub">Tap a city — get a 4-day mid-range estimate and the bookings that matter, one tap each.</p>
+    <p class="disclosure">Heads-up: The booking buttons in these presets are affiliate links — I may earn a small commission at no extra cost to you.</p>
+
+    <div class="preset-tabs" role="tablist" aria-label="Quick trip budget presets">
+      <button type="button" class="preset-tab" id="tab-seoul" role="tab" aria-selected="true" aria-controls="panel-seoul" tabindex="0">
+        <span class="pt-city">🇰🇷 Seoul</span>
+        <span class="pt-days">4 Days</span>
+      </button>
+      <button type="button" class="preset-tab" id="tab-tokyo" role="tab" aria-selected="false" aria-controls="panel-tokyo" tabindex="-1">
+        <span class="pt-city">🇯🇵 Tokyo</span>
+        <span class="pt-days">4 Days</span>
+      </button>
+      <button type="button" class="preset-tab" id="tab-nyc" role="tab" aria-selected="false" aria-controls="panel-nyc" tabindex="-1">
+        <span class="pt-city">🇺🇸 NYC</span>
+        <span class="pt-days">4 Days</span>
+      </button>
+    </div>
+
+    <div class="preset-panel" id="panel-seoul" role="tabpanel" aria-labelledby="tab-seoul" tabindex="0">
+      <div class="preset-head">
+        <h3 class="preset-city">🇰🇷 Seoul in 4 Days</h3>
+        <span class="preset-meta">Mid-range · per person · excl. flights</span>
+      </div>
+      <div class="preset-total">
+        <span class="preset-total-label">Estimated total · 4 days</span>
+        <span class="preset-total-num">$520–$710</span>
+        <span class="preset-total-day">≈ $130–$175 / day</span>
+      </div>
+      <ul class="preset-break">
+        <li><span class="pb-name">🏨 Accommodation</span><span class="pb-val">$280–$380</span></li>
+        <li><span class="pb-name">🍜 Food</span><span class="pb-val">$120–$165</span></li>
+        <li><span class="pb-name">🚇 Transit</span><span class="pb-val">$25–$35</span></li>
+        <li><span class="pb-name">🎟️ Attractions</span><span class="pb-val">$55–$75</span></li>
+        <li><span class="pb-name">☕ Extras &amp; buffer</span><span class="pb-val">$40–$55</span></li>
+      </ul>
+      <p class="preset-note">Planning estimate for 2 travelers sharing a double room — not a live price. Solo travelers: add ~30% for a private room. <a href="https://foodandtravelgo.github.io/budget/?city=seoul&amp;days=4&amp;travelers=2&amp;style=mid&amp;cur=USD">Fine-tune in the calculator →</a></p>
+      <p class="preset-cta-label">Book in 1 tap · 예약 바로가기</p>
+      <div class="preset-ctas">
+        <a class="preset-cta primary" href="https://yesim.tpk.ro/z0Onefap" target="_blank" rel="sponsored nofollow noopener">
+          <span><span class="pc-name">Yesim eSIM</span><span class="pc-sub">Travel data ready before you land</span></span>
+          <span class="pc-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="preset-cta" href="https://klook.tpk.ro/jfpzZzEd" target="_blank" rel="sponsored nofollow noopener">
+          <span class="pc-name">Klook <span class="pc-arrow" aria-hidden="true">↗</span></span>
+          <span class="pc-sub">Tickets, tours &amp; trains</span>
+        </a>
+        <a class="preset-cta" href="https://tpk.ro/OmF52p5v" target="_blank" rel="sponsored nofollow noopener">
+          <span class="pc-name">Welcome Pickups <span class="pc-arrow" aria-hidden="true">↗</span></span>
+          <span class="pc-sub">Incheon airport pickup, fixed price</span>
+        </a>
+        <a class="preset-cta guide" href="https://allshoppingitems.blogspot.com/2026/12/seoul-food-travel-guide-first-timer.html" target="_blank" rel="noopener">
+          <span><span class="pc-name">Seoul Guide</span><span class="pc-sub">Free first-timer food &amp; travel guide</span></span>
+          <span class="pc-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="preset-panel" id="panel-tokyo" role="tabpanel" aria-labelledby="tab-tokyo" tabindex="0" hidden>
+      <div class="preset-head">
+        <h3 class="preset-city">🇯🇵 Tokyo in 4 Days</h3>
+        <span class="preset-meta">Mid-range · per person · excl. flights</span>
+      </div>
+      <div class="preset-total">
+        <span class="preset-total-label">Estimated total · 4 days</span>
+        <span class="preset-total-num">$620–$840</span>
+        <span class="preset-total-day">≈ $155–$210 / day</span>
+      </div>
+      <ul class="preset-break">
+        <li><span class="pb-name">🏨 Accommodation</span><span class="pb-val">$335–$450</span></li>
+        <li><span class="pb-name">🍜 Food</span><span class="pb-val">$150–$200</span></li>
+        <li><span class="pb-name">🚇 Transit</span><span class="pb-val">$30–$42</span></li>
+        <li><span class="pb-name">🎟️ Attractions</span><span class="pb-val">$60–$85</span></li>
+        <li><span class="pb-name">☕ Extras &amp; buffer</span><span class="pb-val">$50–$65</span></li>
+      </ul>
+      <p class="preset-note">Planning estimate for 2 travelers sharing a double room — not a live price. Solo travelers: add ~30% for a private room. <a href="https://foodandtravelgo.github.io/budget/?city=tokyo&amp;days=4&amp;travelers=2&amp;style=mid&amp;cur=USD">Fine-tune in the calculator →</a></p>
+      <p class="preset-cta-label">Book in 1 tap · 예약 바로가기</p>
+      <div class="preset-ctas">
+        <a class="preset-cta primary" href="https://yesim.tpk.ro/z0Onefap" target="_blank" rel="sponsored nofollow noopener">
+          <span><span class="pc-name">Yesim eSIM</span><span class="pc-sub">Travel data ready before you land</span></span>
+          <span class="pc-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="preset-cta" href="https://klook.tpk.ro/jfpzZzEd" target="_blank" rel="sponsored nofollow noopener">
+          <span class="pc-name">Klook <span class="pc-arrow" aria-hidden="true">↗</span></span>
+          <span class="pc-sub">Tickets, tours &amp; trains</span>
+        </a>
+        <a class="preset-cta" href="https://tpk.ro/OmF52p5v" target="_blank" rel="sponsored nofollow noopener">
+          <span class="pc-name">Welcome Pickups <span class="pc-arrow" aria-hidden="true">↗</span></span>
+          <span class="pc-sub">Haneda / Narita airport pickup, fixed price</span>
+        </a>
+        <a class="preset-cta guide" href="https://allshoppingitems.blogspot.com/2026/12/tokyo-osaka-food-travel-guide-first-timer.html" target="_blank" rel="noopener">
+          <span><span class="pc-name">Tokyo &amp; Osaka Guide</span><span class="pc-sub">Free first-timer food &amp; travel guide</span></span>
+          <span class="pc-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="preset-panel" id="panel-nyc" role="tabpanel" aria-labelledby="tab-nyc" tabindex="0" hidden>
+      <div class="preset-head">
+        <h3 class="preset-city">🇺🇸 NYC in 4 Days</h3>
+        <span class="preset-meta">Mid-range · per person · excl. flights</span>
+      </div>
+      <div class="preset-total">
+        <span class="preset-total-label">Estimated total · 4 days</span>
+        <span class="preset-total-num">$1,210–$1,640</span>
+        <span class="preset-total-day">≈ $305–$410 / day</span>
+      </div>
+      <ul class="preset-break">
+        <li><span class="pb-name">🏨 Accommodation</span><span class="pb-val">$750–$1,010</span></li>
+        <li><span class="pb-name">🍜 Food</span><span class="pb-val">$230–$315</span></li>
+        <li><span class="pb-name">🚇 Transit</span><span class="pb-val">$40–$55</span></li>
+        <li><span class="pb-name">🎟️ Attractions</span><span class="pb-val">$110–$145</span></li>
+        <li><span class="pb-name">☕ Extras &amp; buffer</span><span class="pb-val">$80–$110</span></li>
+      </ul>
+      <p class="preset-note">Planning estimate for 2 travelers sharing a double room — not a live price. Attractions are priced as single tickets; a Go City pass can replace several of them. <a href="https://foodandtravelgo.github.io/budget/?city=nyc&amp;days=4&amp;travelers=2&amp;style=mid&amp;cur=USD">Fine-tune in the calculator →</a></p>
+      <p class="preset-cta-label">Book in 1 tap · 예약 바로가기</p>
+      <div class="preset-ctas">
+        <a class="preset-cta primary" href="https://gocity.tpk.ro/xVNWICbV" target="_blank" rel="sponsored nofollow noopener">
+          <span><span class="pc-name">Go City NYC Pass</span><span class="pc-sub">100+ NYC attractions, one pass</span></span>
+          <span class="pc-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="preset-cta" href="https://yesim.tpk.ro/z0Onefap" target="_blank" rel="sponsored nofollow noopener">
+          <span class="pc-name">Yesim eSIM <span class="pc-arrow" aria-hidden="true">↗</span></span>
+          <span class="pc-sub">Travel data ready before you land</span>
+        </a>
+        <a class="preset-cta" href="https://tiqets.tpk.ro/1GX892oj" target="_blank" rel="sponsored nofollow noopener">
+          <span class="pc-name">Tiqets <span class="pc-arrow" aria-hidden="true">↗</span></span>
+          <span class="pc-sub">Skip-the-line attraction tickets</span>
+        </a>
+        <a class="preset-cta guide" href="https://allshoppingitems.blogspot.com/2026/12/new-york-city-4-day-food-attractions-guide.html" target="_blank" rel="noopener">
+          <span><span class="pc-name">NYC 4-Day Guide</span><span class="pc-sub">Free 4-day food &amp; attractions guide</span></span>
+          <span class="pc-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="savers-title">
     <h2 id="savers-title">More Trip Savers <span class="ko" lang="ko">· 더 많은 여행 혜택</span></h2>
     <div class="tools">
@@ -548,5 +834,45 @@
     © 2026 Max | World Food &amp; Travel
   </footer>
 </main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.preset-tab'));
+  if (!tabs.length) return;
+  var panels = tabs.map(function (tab) {
+    return document.getElementById(tab.getAttribute('aria-controls'));
+  });
+
+  function select(index, moveFocus) {
+    tabs.forEach(function (tab, i) {
+      var on = i === index;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+    if (moveFocus) tabs[index].focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+  });
+
+  document.querySelector('.preset-tabs').addEventListener('keydown', function (e) {
+    var current = tabs.indexOf(document.activeElement);
+    if (current === -1) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next !== null) {
+      e.preventDefault();
+      select(next, true);
+    }
+  });
+
+  select(0, false);
+})();
+</script>
 </body>
 </html>
