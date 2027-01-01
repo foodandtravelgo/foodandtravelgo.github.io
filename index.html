@@ -45,6 +45,7 @@
     }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -496,6 +497,204 @@
     border-radius: 999px;
   }
 
+  /* ---------- Before You Fly Checklist ---------- */
+  .check-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 18px;
+    padding: 14px 14px 13px;
+    box-shadow: var(--shadow);
+  }
+  .check-progress { margin-bottom: 12px; }
+  .check-progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .check-status {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .check-saved { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .check-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .check-bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width .25s ease;
+  }
+  .check-celebrate {
+    margin: 9px 0 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px dashed var(--accent);
+    color: var(--accent-ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .check-item {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 12px 12px;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .check-item.is-done {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .check-input {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    margin: 1px 0 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .check-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .check-item.is-done .check-title { color: var(--accent-ink); }
+  .check-hook { font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .check-item.is-done .check-hook { color: var(--ink); }
+  .check-ctas { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0 32px; }
+  a.check-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  a.check-cta:hover, a.check-cta:focus-visible { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+  a.check-cta .arrow { font-weight: 800; }
+  a.check-cta.alt {
+    background: var(--surface);
+    color: var(--accent-ink);
+    border: 1px solid var(--line-strong);
+  }
+  .check-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 11px 2px 0;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .check-reset {
+    flex: 0 0 auto;
+    background: none;
+    border: 0;
+    padding: 4px 2px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  @media (max-width: 380px) {
+    .check-ctas { margin-left: 0; }
+  }
+
+  /* ---------- Arrival Cheat Sheet ---------- */
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 18px;
+    padding: 15px 14px 13px;
+    box-shadow: var(--shadow);
+  }
+  .cheat-head { margin-bottom: 11px; }
+  .cheat-kicker {
+    margin: 0 0 2px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .cheat-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .cheat-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .cheat-block {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 12px 12px;
+  }
+  .cheat-block h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+  .cheat-block h3 .cheat-route { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .cheat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .cheat-list li { display: flex; gap: 7px; font-size: 13px; line-height: 1.45; }
+  .cheat-list .ci { flex: 0 0 18px; font-size: 13.5px; line-height: 1.35; }
+  .cheat-list strong { font-weight: 800; }
+  .cheat-list a, .cheat-foot a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .cheat-note { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+  .cheat-foot { margin: 8px 0 0; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .print-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--accent-ink);
+    background: var(--surface);
+    border: 1.5px dashed var(--accent);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .print-btn:hover, .print-btn:focus-visible { background: var(--accent-soft); transform: translateY(-1px); }
+
   /* ---------- Guides ---------- */
   .stack {
     display: flex;
@@ -512,6 +711,38 @@
     line-height: 1.6;
   }
   footer a { color: var(--ink); }
+
+  /* ---------- Print: the Cheat Sheet only ---------- */
+  @media print {
+    @page { margin: 11mm; }
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F7F4EF;
+      --ink: #111111;
+      --muted: #444444;
+      --line: #D8D2C8;
+      --accent: #C2410C;
+      --accent-ink: #9A3412;
+      --accent-soft: #FFF1E8;
+      --on-accent: #FFFFFF;
+      --line-strong: #C9C1B5;
+      --shadow: none;
+      --shadow-hover: none;
+    }
+    html, body { background: #FFFFFF !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { max-width: none; margin: 0; padding: 0; }
+    main > *:not(#cheatsheet) { display: none !important; }
+    #cheatsheet > h2, #cheatsheet > .section-sub, #cheatsheet .print-btn { display: none !important; }
+    #cheatsheet .cheat-card { padding: 10px 11px 9px; border-radius: 10px; box-shadow: none; }
+    #cheatsheet .cheat-cols { grid-template-columns: 1fr 1fr; gap: 8px; }
+    #cheatsheet .cheat-block { padding: 9px 10px; break-inside: avoid; page-break-inside: avoid; }
+    #cheatsheet .cheat-list li { font-size: 9.6pt; }
+    #cheatsheet .cheat-title { font-size: 15pt; }
+    #cheatsheet .disclosure { font-size: 8pt; padding: 6px 8px; margin: 0 0 6px; }
+    #cheatsheet a { text-decoration: none; }
+  }
 </style>
 </head>
 <body>
@@ -579,6 +810,136 @@
         </a>
       </li>
     </ol>
+  </section>
+
+  <section aria-labelledby="checklist-title" id="checklist">
+    <h2 id="checklist-title">✅ Before You Fly Checklist <span class="ko" lang="ko">· 출발 전 체크리스트</span></h2>
+    <p class="section-sub">Five things most travelers forget. Tick them off — your progress is saved on this device.</p>
+    <p class="disclosure">Heads-up: The buttons in this checklist are affiliate links — if you book through them, I may earn a small commission at no extra cost to you.</p>
+    <p class="disclosure" lang="ko">※ 이 체크리스트의 버튼에는 제휴 링크가 포함되어 있으며, 링크를 통해 예약·구매 시 추가 비용 없이 소정의 수수료를 제공받을 수 있습니다.</p>
+
+    <div class="check-card">
+      <div class="check-progress">
+        <div class="check-progress-top">
+          <span class="check-status" id="check-status" aria-live="polite">0 / 5 ready!</span>
+          <span class="check-saved">Auto-saved on this device</span>
+        </div>
+        <div class="check-bar" id="check-bar" role="progressbar" aria-label="Before You Fly checklist progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <span class="check-bar-fill" id="check-bar-fill"></span>
+        </div>
+        <p class="check-celebrate" id="check-celebrate" hidden>🎉 5 / 5 ready — you're cleared for takeoff. Have an amazing trip!</p>
+      </div>
+
+      <ul class="check-list">
+        <li class="check-item">
+          <label class="check-row" for="chk-esim">
+            <input class="check-input" type="checkbox" id="chk-esim" data-check="esim">
+            <span class="check-text">
+              <span class="check-title">📶 eSIM Data</span>
+              <span class="check-hook">Airport SIM ~$30–35 vs pre-installed eSIM from ~$7</span>
+            </span>
+          </label>
+          <div class="check-ctas">
+            <a class="check-cta" href="https://yesim.tpk.ro/z0Onefap" target="_blank" rel="sponsored nofollow noopener"><span>Yesim eSIM</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="check-item">
+          <label class="check-row" for="chk-transfer">
+            <input class="check-input" type="checkbox" id="chk-transfer" data-check="transfer">
+            <span class="check-text">
+              <span class="check-title">🚕 Airport Transfer</span>
+              <span class="check-hook">Skip late-night taxi haggling — fixed-price pickup</span>
+            </span>
+          </label>
+          <div class="check-ctas">
+            <a class="check-cta" href="https://tpk.ro/OmF52p5v" target="_blank" rel="sponsored nofollow noopener"><span>Welcome Pickups</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="check-item">
+          <label class="check-row" for="chk-luggage">
+            <input class="check-input" type="checkbox" id="chk-luggage" data-check="luggage">
+            <span class="check-text">
+              <span class="check-title">🧳 Luggage Storage</span>
+              <span class="check-hook">Explore hands-free before check-in from ~$5/bag</span>
+            </span>
+          </label>
+          <div class="check-ctas">
+            <a class="check-cta" href="https://radicalstorage.tpk.ro/3sAkVHWM" target="_blank" rel="sponsored nofollow noopener"><span>Radical Storage</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="check-item">
+          <label class="check-row" for="chk-tickets">
+            <input class="check-input" type="checkbox" id="chk-tickets" data-check="tickets">
+            <span class="check-text">
+              <span class="check-title">🎟️ Must-See Tickets &amp; Tours</span>
+              <span class="check-hook">Skip ticket-booth queues (mobile QR entry)</span>
+            </span>
+          </label>
+          <div class="check-ctas">
+            <a class="check-cta" href="https://klook.tpk.ro/jfpzZzEd" target="_blank" rel="sponsored nofollow noopener"><span>Klook</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="check-cta alt" href="https://tiqets.tpk.ro/1GX892oj" target="_blank" rel="sponsored nofollow noopener"><span>Tiqets</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="check-item">
+          <label class="check-row" for="chk-delay">
+            <input class="check-input" type="checkbox" id="chk-delay" data-check="delay">
+            <span class="check-text">
+              <span class="check-title">✈️ Delayed Flight Cash</span>
+              <span class="check-hook">Claim up to €600 if your flight was delayed 3h+ (EU/UK flights only)</span>
+            </span>
+          </label>
+          <div class="check-ctas">
+            <!-- Internal note: AirHelp's boosted affiliate rate is active Jan 1 – Mar 31 2027 (affiliate commission only — not a consumer discount, so not advertised). -->
+            <a class="check-cta" href="https://airhelp.tpk.ro/wsAEqjEE" target="_blank" rel="sponsored nofollow noopener"><span>AirHelp</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="check-foot">
+        <span>Prices are approximate — check live rates before you book.</span>
+        <button type="button" class="check-reset" id="check-reset">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cheatsheet-title" id="cheatsheet">
+    <h2 id="cheatsheet-title">🧲 Free 1-Page Korea &amp; Japan Arrival Cheat Sheet <span class="ko" lang="ko">· 입국 1페이지 치트시트</span></h2>
+    <p class="section-sub">The first hour after landing, sorted. Screenshot it, or print it and fold it into your passport.</p>
+    <p class="disclosure">Heads-up: The links inside this cheat sheet are affiliate links — if you book through them, I may earn a small commission at no extra cost to you.</p>
+    <p class="disclosure" lang="ko">※ 이 치트시트 안의 링크는 제휴 링크이며, 링크를 통해 예약·구매 시 추가 비용 없이 소정의 수수료를 제공받을 수 있습니다.</p>
+
+    <div class="cheat-card" id="cheat-card">
+      <div class="cheat-head">
+        <p class="cheat-kicker">Max | World Food &amp; Travel · 2027 edition</p>
+        <h3 class="cheat-title">Korea &amp; Japan Arrival Cheat Sheet</h3>
+      </div>
+      <div class="cheat-cols">
+        <div class="cheat-block">
+          <h3>🇰🇷 Korea Arrival <span class="cheat-route">ICN → Seoul</span></h3>
+          <ul class="cheat-list">
+            <li><span class="ci" aria-hidden="true">🚄</span><span><strong>AREX Express vs All-Stop:</strong> Express is non-stop to Seoul Station — 43 min from T1 (51 min from T2), ₩13,000. All-Stop takes 59–66 min for ₩4,750–5,350 with a transit card and stops at Hongdae, Gongdeok &amp; Gimpo Airport. <a href="https://klook.tpk.ro/jfpzZzEd" target="_blank" rel="sponsored nofollow noopener">Book an AREX ticket</a></span></li>
+            <li><span class="ci" aria-hidden="true">💳</span><span><strong>T-money / Climate Card:</strong> T-money card ₩3,000–5,000 at any convenience store (top up with cash — ₩10,000–20,000 is a good start). Staying 2+ days and taking 3+ rides a day? A Climate Card short-term pass is ₩5,000 (1 day) / ₩8,000 (2 days) / ₩10,000 (3 days) / ₩15,000 (5 days) / ₩20,000 (7 days) for unlimited Seoul subways and Seoul buses. It can't board AREX at the airport — pay the inbound train with T-money.</span></li>
+            <li><span class="ci" aria-hidden="true">🧾</span><span><strong>Tax refund:</strong> spend ₩15,000+ in one purchase at any “Tax Free” shop (older guides say ₩30,000 — outdated). Immediate refund at the till under ₩1,000,000 per purchase, ₩5,000,000 total per trip. Bring your passport.</span></li>
+            <li><span class="ci" aria-hidden="true">🆘</span><span><strong>Emergency:</strong> 112 police · 119 fire &amp; ambulance · 1330 Korea Travel Hotline (24 h, English).</span></li>
+            <li><span class="ci" aria-hidden="true">📲</span><span><strong>Before you fly:</strong> <a href="https://yesim.tpk.ro/z0Onefap" target="_blank" rel="sponsored nofollow noopener">Yesim eSIM</a> (data on landing) · <a href="https://tpk.ro/OmF52p5v" target="_blank" rel="sponsored nofollow noopener">Welcome Pickups</a> (fixed-price airport pickup) · <a href="https://radicalstorage.tpk.ro/3sAkVHWM" target="_blank" rel="sponsored nofollow noopener">Radical Storage</a> (luggage storage from ~₩2,500/bag)</span></li>
+          </ul>
+        </div>
+        <div class="cheat-block">
+          <h3>🇯🇵 Japan Arrival <span class="cheat-route">HND / NRT / FUK → City</span></h3>
+          <ul class="cheat-list">
+            <li><span class="ci" aria-hidden="true">🚆</span><span><strong>Airport → city:</strong> HND — Keikyu Line to Shinagawa ¥330, 11 min (or Tokyo Monorail ¥520 to Hamamatsucho). NRT — Keisei Skyliner to Ueno ¥2,580, 41 min. FUK — subway to Hakata ¥260, 5 min (free shuttle from the International Terminal to Domestic, ~10 min).</span></li>
+            <li><span class="ci" aria-hidden="true">💳</span><span><strong>Suica / IC card:</strong> Suica, PASMO and ICOCA all work nationwide — tap for subways, buses and convenience stores. Around ¥2,000 at station machines (¥500 is a refundable deposit), or add Suica to your phone wallet.</span></li>
+            <li><span class="ci" aria-hidden="true">💴</span><span><strong>Carry yen cash:</strong> yatai stalls and small ramen shops are often cash-only — keep ¥3,000–5,000 in cash on you.</span></li>
+            <li><span class="ci" aria-hidden="true">🆘</span><span><strong>Emergency:</strong> 110 police · 119 fire &amp; ambulance.</span></li>
+            <li><span class="ci" aria-hidden="true">📲</span><span><strong>Before you fly:</strong> <a href="https://yesim.tpk.ro/z0Onefap" target="_blank" rel="sponsored nofollow noopener">Yesim eSIM</a> (data on landing) · <a href="https://klook.tpk.ro/jfpzZzEd" target="_blank" rel="sponsored nofollow noopener">Klook</a> &amp; <a href="https://tiqets.tpk.ro/1GX892oj" target="_blank" rel="sponsored nofollow noopener">Tiqets</a> (tours &amp; skip-the-line tickets) · <a href="https://radicalstorage.tpk.ro/3sAkVHWM" target="_blank" rel="sponsored nofollow noopener">Radical Storage</a> (luggage storage from ¥270/bag)</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="cheat-note">Fares and rules checked Jan 2027 — they can change, so confirm with the operator before you travel.</p>
+      <p class="cheat-foot">More free guides &amp; the 2027 trip budget calculator: <a href="https://foodandtravelgo.github.io/">foodandtravelgo.github.io</a></p>
+    </div>
+
+    <button type="button" class="print-btn" id="print-cheat" onclick="window.print()">🖨️ Print / Save PDF</button>
   </section>
 
   <section aria-labelledby="presets-title" id="presets">
@@ -876,6 +1237,65 @@
   });
 
   select(0, false);
+})();
+</script>
+<script>
+(function () {
+  var KEY = 'maxhub_before_you_fly_v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check-input'));
+  if (!boxes.length) return;
+  var statusEl = document.getElementById('check-status');
+  var barEl = document.getElementById('check-bar');
+  var fillEl = document.getElementById('check-bar-fill');
+  var celebrateEl = document.getElementById('check-celebrate');
+  var resetEl = document.getElementById('check-reset');
+  var total = boxes.length;
+
+  function readStore() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : {};
+      return data && typeof data === 'object' ? data : {};
+    } catch (e) { return {}; }
+  }
+  function writeStore(data) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function paint() {
+    var done = 0;
+    boxes.forEach(function (box) {
+      var item = box.closest ? box.closest('.check-item') : null;
+      if (item) item.classList.toggle('is-done', box.checked);
+      if (box.checked) done += 1;
+    });
+    if (statusEl) statusEl.textContent = done + ' / ' + total + ' ready!';
+    if (fillEl) fillEl.style.width = Math.round((done / total) * 100) + '%';
+    if (barEl) barEl.setAttribute('aria-valuenow', String(done));
+    if (celebrateEl) celebrateEl.hidden = done !== total;
+    if (resetEl) resetEl.hidden = done === 0;
+  }
+
+  var stored = readStore();
+  boxes.forEach(function (box) {
+    var key = box.getAttribute('data-check');
+    if (key && stored[key]) box.checked = true;
+    box.addEventListener('change', function () {
+      var data = readStore();
+      if (box.checked) data[key] = true; else delete data[key];
+      writeStore(data);
+      paint();
+    });
+  });
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      boxes.forEach(function (box) { box.checked = false; });
+      writeStore({});
+      paint();
+    });
+  }
+
+  paint();
 })();
 </script>
 </body>
